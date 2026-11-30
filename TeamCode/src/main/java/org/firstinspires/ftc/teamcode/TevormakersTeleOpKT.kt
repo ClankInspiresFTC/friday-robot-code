@@ -11,14 +11,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesReference
 @TeleOp(name = "TevorMakersTeleOpKT", group = "TeleOp")
 class TevorMakersTeleOpKT : LinearOpMode() {
         override fun runOpMode() {
-                // Create the motors
-                val frontLeftMotor = hardwareMap.dcMotor.get("front_left_drive")
-                val frontRightMotor = hardwareMap.dcMotor.get("front_right_drive")
-                val backLeftMotor = hardwareMap.dcMotor.get("back_left_drive")
-                val backRightMotor = hardwareMap.dcMotor.get("back_right_drive")
 
-                val intakeMotor = hardwareMap.dcMotor.get("intake")
-                val shooter = hardwareMap.dcMotor.get("shooter")
+                val robot = Robot(hardwareMap)
 
                 //print to the driver hub
                 telemetry.addLine("Initialized - waiting for start")
@@ -31,43 +25,38 @@ class TevorMakersTeleOpKT : LinearOpMode() {
 
                         val controlY = gamepad1.left_stick_y.toDouble()
                         val controlX = gamepad1.left_stick_y.toDouble()
+
                         //backRightMoter and frontRightMotor is reverse
-                        backRightMotor.power = controlY
-                        backLeftMotor.power = controlY
-                        frontLeftMotor.power = controlY
-                        frontRightMotor.power = controlY
-                        backRightMotor.direction = DcMotorSimple.Direction.REVERSE
-                        frontRightMotor.direction = DcMotorSimple.Direction.FORWARD
-                        backLeftMotor.direction = DcMotorSimple.Direction.FORWARD
-                        frontLeftMotor.direction = DcMotorSimple.Direction.REVERSE
-
-
+                        robot.backRight.power = controlY
+                        robot.backLeft.power = controlY
+                        robot.frontLeft.power = controlY
+                        robot.frontRight.power = controlY
 
 
                         val inTakeAndOutTake = gamepad1.a
                         if(inTakeAndOutTake) {
-                                intakeMotor.power = 1.0
-                                shooter.power = -1.0
+                                robot.intake.power = 1.0
+                                robot.shooter.power = 1.0
                         }
                         else {
-                                intakeMotor.power = 0.0
-                                shooter.power = 0.0
+                                robot.intake.power = 0.0
+                                robot.shooter.power = 0.0
                         }
 
                         val left = gamepad1.dpad_left
                         if(left) {
-                                backRightMotor.power = 1.0
-                                backLeftMotor.power = -1.0
-                                frontLeftMotor.power = -1.0
-                                frontRightMotor.power = 1.0
+                                robot.backRight.power = 1.0
+                                robot.backLeft.power = -1.0
+                                robot.frontLeft.power = -1.0
+                                robot.frontRight.power = 1.0
                         }
 
                         val right = gamepad1.dpad_right
                         if(right) {
-                                backRightMotor.power = -1.0
-                                backLeftMotor.power = 1.0
-                                frontLeftMotor.power = 1.0
-                                frontRightMotor.power = -1.0
+                                robot.backRight.power = -1.0
+                                robot.backLeft.power = 1.0
+                                robot.frontLeft.power = 1.0
+                                robot.frontRight.power = -1.0
                         }
 
 //                        val imuParameters = BHI260IMU.Parameters().apply {

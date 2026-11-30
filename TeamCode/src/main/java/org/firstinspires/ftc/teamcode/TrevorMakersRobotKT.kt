@@ -18,25 +18,19 @@ class Robot(hardwareMap: HardwareMap) {
     val shooter = hardwareMap.dcMotor.get("shooter")
 
     init {
-        // frontLeft.direction = DcMotorSimple.Direction.REVERSE
-        // backLeft.direction = DcMotorSimple.Direction.REVERSE
-        // frontRight.direction = DcMotorSimple.Direction.FORWARD
-        // backRight.direction = DcMotorSimple.Direction.FORWARD
+        backRight.direction = DcMotorSimple.Direction.REVERSE
+        frontLeft.direction = DcMotorSimple.Direction.REVERSE
 
-        frontLeft.direction = DcMotorSimple.Direction.FORWARD
-        backLeft.direction = DcMotorSimple.Direction.FORWARD
         frontRight.direction = DcMotorSimple.Direction.FORWARD
-        backRight.direction = DcMotorSimple.Direction.FORWARD
+        backLeft.direction = DcMotorSimple.Direction.FORWARD
+
+        shooter.direction = DcMotorSimple.Direction.REVERSE
+        intake.direction = DcMotorSimple.Direction.FORWARD
 
         for (motor in listOf(frontLeft, frontRight, backLeft, backRight)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
         }
     }
-    
-
-
-
-
 
 
     /**
@@ -44,8 +38,6 @@ class Robot(hardwareMap: HardwareMap) {
      * @param translationPower how fast to drive, 0.0 to 1.0
      * @param turnPower how fast to turn, -1.0 to 1.0, positive = clockwise
      */
-    val intakeMotor = hardwareMap.dcMotor.get("intake")
-
     fun setDrive(translationAngle: Double, translationPower: Double, turnPower: Double) {
         // calculate motor power for the diagonal wheel pairs
         // A/D = front left + back right, B/C = front right + back left
