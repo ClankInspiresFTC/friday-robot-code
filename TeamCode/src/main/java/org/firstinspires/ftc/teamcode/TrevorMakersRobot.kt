@@ -3,12 +3,19 @@ package org.firstinspires.ftc.teamcode
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
+import org.firstinspires.ftc.robotcore.external.Telemetry
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-class Robot(hardwareMap: HardwareMap) {
+//wheel diameter 3.75 inches
+
+class Robot(
+    hardwareMap: HardwareMap,
+    val opModeActiveFn: () -> Boolean,
+    val telemetry: Telemetry
+) {
     val frontLeft = hardwareMap.dcMotor.get("front_left_drive")
     val frontRight = hardwareMap.dcMotor.get("front_right_drive")
     val backLeft = hardwareMap.dcMotor.get("back_left_drive")
@@ -32,6 +39,49 @@ class Robot(hardwareMap: HardwareMap) {
         }
     }
 
+    fun driveForwardWithEncoders(targetPosition: Int){
+        frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+
+        frontLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        frontLeft.targetPosition = -targetPosition
+        frontRight.targetPosition = -targetPosition
+        backLeft.targetPosition = -targetPosition
+        backRight.targetPosition = -targetPosition
+
+        frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+
+        frontLeft.power = 0.5
+        frontRight.power = 0.5
+        backLeft.power = 0.5
+        backRight.power = 0.5
+
+        while(opModeActiveFn() && anyMotorIsBusy()) {
+            telemetry.addData("FL Current Position", frontLeft.currentPosition)
+            telemetry.addData("FR Current Position", frontRight.currentPosition)
+            telemetry.addData("BL Current Position", backLeft.currentPosition)
+            telemetry.addData("BR Current Position", backRight.currentPosition)
+            telemetry.update()
+        }
+
+        frontLeft.power = 0.0
+        frontRight.power = 0.0
+        backRight.power = 0.0
+        backLeft.power = 0.0
+    }
+
+    fun anyMotorIsBusy(): Boolean {
+        return frontLeft.isBusy || frontRight.isBusy || backLeft.isBusy || backRight.isBusy
+    }
 
     /**
      * @param translationAngle direction to drive in radians, 0 = right, PI/2 = forward

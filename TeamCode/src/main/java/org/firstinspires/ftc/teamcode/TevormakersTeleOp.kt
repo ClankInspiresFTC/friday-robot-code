@@ -11,8 +11,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesReference
 @TeleOp(name = "TevorMakersTeleOpKT", group = "TeleOp")
 class TevorMakersTeleOpKT : LinearOpMode() {
         override fun runOpMode() {
-
-                val robot = Robot(hardwareMap)
+                val opModeIsActiveFn = { opModeIsActive() }
+                val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
 
                 //print to the driver hub
                 telemetry.addLine("Initialized - waiting for start")
