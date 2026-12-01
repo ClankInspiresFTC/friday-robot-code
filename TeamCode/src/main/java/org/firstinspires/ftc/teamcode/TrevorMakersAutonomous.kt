@@ -37,21 +37,23 @@ class  TrevorMakersAutonomous : LinearOpMode() {
 
         while(runtime.seconds() < 3) {
             robot.shooter.power = 1.0
+            robot.transfer.power = 1.0
         }
         robot.shooter.power = 0.0
 
         //after shoot turn
         //first turn (90 deg)
-        robot.turnWithEncoders(100, runtime, 5)
+        robot.turnWithEncoders(20, runtime, 5)
         //drive forward
-        robot.driveForwardWithEncoders(1000, runtime, 5)
+        robot.driveForwardWithEncoders(100, runtime, 5)
         //second turn (90 deg)
-        robot.turnWithEncoders(-100, runtime, 5)
+        robot.turnWithEncoders(-20, runtime, 5)
         //drive forward
         robot.driveForwardWithEncoders(1000, runtime, 5)
-        robot.turnWithEncoders(100, runtime, 5)
+        //third turn (90 deg)
+        robot.turnWithEncoders(20, runtime, 5)
         //drive forward
-        robot.driveForwardWithEncoders(1000, runtime, 5)
+        robot.driveForwardWithEncoders(100, runtime, 5)
 
         
 
