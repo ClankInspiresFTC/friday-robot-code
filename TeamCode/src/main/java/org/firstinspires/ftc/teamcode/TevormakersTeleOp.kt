@@ -33,14 +33,27 @@ class TevorMakersTeleOpKT : LinearOpMode() {
                         robot.frontRight.power = controlY
 
 
-                        val inTakeAndOutTake = gamepad1.a
-                        if(inTakeAndOutTake) {
+                        val inTakeAndOutTakeAndTransfer = gamepad1.a
+                        if(inTakeAndOutTakeAndTransfer) {
                                 robot.intake.power = 1.0
                                 robot.shooter.power = 1.0
+                                robot.transfer.power = 1.0
                         }
                         else {
                                 robot.intake.power = 0.0
                                 robot.shooter.power = 0.0
+                                robot.transfer.power = 0.0
+                        }
+
+
+                        if
+
+                        val inTake = gamepad1.x
+                        if(inTake) {
+                                robot.intake.power = 1.0
+                        }
+                        else {
+                                robot.intake.power = 0.0
                         }
 
                         val left = gamepad1.dpad_left
@@ -58,6 +71,8 @@ class TevorMakersTeleOpKT : LinearOpMode() {
                                 robot.frontLeft.power = 1.0
                                 robot.frontRight.power = -1.0
                         }
+
+
 
 //                        val imuParameters = BHI260IMU.Parameters().apply {
 //                                angleUnit = BHI260IMU.AngleUnit.DEGREES
