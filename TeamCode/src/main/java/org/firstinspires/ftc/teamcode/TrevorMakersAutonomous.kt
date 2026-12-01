@@ -28,7 +28,16 @@ class  TrevorMakersAutonomous : LinearOpMode() {
 
         waitForStart()
 
-        robot.driveForwardWithEncoders(-1000);
+        //drive foward
+        robot.driveForwardWithEncoders(1000);
 
+        //shoot
+        robot.shooter.power = 1.0
+        
+
+        //drive to lovely station
     }
+
+
+
 }
