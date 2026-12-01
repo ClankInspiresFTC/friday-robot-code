@@ -128,4 +128,47 @@ class Robot(
     fun releaseBalls() {
         intake.power = -0.1
     }
+
+    fun turnWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
+        frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+
+        frontLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        frontLeft.targetPosition = -targetPosition
+        frontRight.targetPosition = targetPosition
+        backLeft.targetPosition = -targetPosition
+        backRight.targetPosition = targetPosition
+
+        frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+
+        frontLeft.power = 0.5
+        frontRight.power = 0.5
+        backLeft.power = 0.5
+        backRight.power = 0.5
+
+        runtime.reset()
+        while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
+
+            telemetry.addData("FL Current Position", frontLeft.currentPosition)
+            telemetry.addData("FR Current Position", frontRight.currentPosition)
+            telemetry.addData("BL Current Position", backLeft.currentPosition)
+            telemetry.addData("BR Current Position", backRight.currentPosition)
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+        }
+
+        frontLeft.power = 0.0
+        frontRight.power = 0.0
+        backRight.power = 0.0
+        backLeft.power = 0.0
+    }
 }
