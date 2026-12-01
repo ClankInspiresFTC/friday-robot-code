@@ -25,7 +25,7 @@ class Robot(
     val intake = hardwareMap.dcMotor.get("intake")
     val shooter = hardwareMap.dcMotor.get("shooter")
 
-    val transfer = hardwareMap.dcMotor.get("trans")
+    val transfer = hardwareMap.dcMotor.get("transfer")
 
     init {
         backRight.direction = DcMotorSimple.Direction.REVERSE

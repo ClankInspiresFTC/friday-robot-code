@@ -35,21 +35,16 @@ class TevorMakersTeleOpKT : LinearOpMode() {
 
                         val inTakeAndOutTakeAndTransfer = gamepad1.a
                         if(inTakeAndOutTakeAndTransfer) {
-                                robot.intake.power = 1.0
                                 robot.shooter.power = 1.0
                                 robot.transfer.power = 1.0
                         }
                         else {
-                                robot.intake.power = 0.0
                                 robot.shooter.power = 0.0
                                 robot.transfer.power = 0.0
                         }
 
 
-                        if
-
-                        val inTake = gamepad1.x
-                        if(inTake) {
+                        if(gamepad1.x || gamepad1.a) {
                                 robot.intake.power = 1.0
                         }
                         else {

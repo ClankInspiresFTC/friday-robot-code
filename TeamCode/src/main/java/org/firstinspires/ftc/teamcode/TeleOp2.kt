@@ -16,23 +16,21 @@ class TeleOp2 : LinearOpMode() {
 
     fun gamepadControlRobot(robot: Robot, gamepad: Gamepad){
         val direction = atan2(gamepad.left_stick_y, gamepad.left_stick_x).toDouble()
-        val speed = gamepad.left_stick_y.toDouble().pow(2.0) + gamepad.left_stick_x.toDouble().pow(2.0)
+        val speed = Math.sqrt(gamepad.left_stick_y.toDouble().pow(2.0) + gamepad.left_stick_x.toDouble().pow(2.0))
         val turnSpeed = gamepad.right_stick_x.toDouble()
 
         robot.setDrive(direction, speed, turnSpeed)
 
         if (gamepad.a) {
             robot.intake.power = 1.0
+            robot.shooter.power = 1.0
+            robot.transfer.power = 1.0
         }else {
             robot.intake.power = 0.0
-        }
-        if (gamepad.b){
-            robot.shooter.power = 1.0
-        }else{
             robot.shooter.power = 0.0
+            robot.transfer.power = 0.0
         }
     }
-
 
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
