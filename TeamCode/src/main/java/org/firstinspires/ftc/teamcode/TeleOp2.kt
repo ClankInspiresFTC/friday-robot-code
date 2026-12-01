@@ -21,12 +21,16 @@ class TeleOp2 : LinearOpMode() {
 
         robot.setDrive(direction, speed, turnSpeed)
 
-        if (gamepad.a) {
+        if(gamepad.x){
             robot.intake.power = 1.0
+        }else{
+            robot.intake.power = 0.0
+        }
+
+        if (gamepad.a) {
             robot.shooter.power = 1.0
             robot.transfer.power = 1.0
         }else {
-            robot.intake.power = 0.0
             robot.shooter.power = 0.0
             robot.transfer.power = 0.0
         }
@@ -45,7 +49,7 @@ class TeleOp2 : LinearOpMode() {
         //repeat while running
         while (opModeIsActive()) {
             gamepadControlRobot(robot, gamepad1)
-            gamepadControlRobot(robot, gamepad2)
+//            gamepadControlRobot(robot, gamepad2)
         }
     }
 }

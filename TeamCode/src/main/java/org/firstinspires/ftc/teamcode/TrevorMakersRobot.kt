@@ -173,4 +173,8 @@ class Robot(
         backRight.power = 0.0
         backLeft.power = 0.0
     }
+
+    fun turnWithGyroscope() {
+
+    }
 }

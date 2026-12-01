@@ -24,7 +24,6 @@ class TevorMakersTeleOpKT : LinearOpMode() {
                 while (opModeIsActive()) {
 
                         val controlY = gamepad1.left_stick_y.toDouble()
-                        val controlX = gamepad1.left_stick_y.toDouble()
 
                         //backRightMoter and frontRightMotor is reverse
                         robot.backRight.power = controlY
@@ -53,17 +52,19 @@ class TevorMakersTeleOpKT : LinearOpMode() {
 
                         val left = gamepad1.dpad_left
                         if(left) {
-                                robot.backRight.power = 1.0
                                 robot.backLeft.power = -1.0
                                 robot.frontLeft.power = -1.0
+
+                                robot.backRight.power = 1.0
                                 robot.frontRight.power = 1.0
                         }
 
                         val right = gamepad1.dpad_right
                         if(right) {
-                                robot.backRight.power = -1.0
                                 robot.backLeft.power = 1.0
                                 robot.frontLeft.power = 1.0
+
+                                robot.backRight.power = -1.0
                                 robot.frontRight.power = -1.0
                         }
 
