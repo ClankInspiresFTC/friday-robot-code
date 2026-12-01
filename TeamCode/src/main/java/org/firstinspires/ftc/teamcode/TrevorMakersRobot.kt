@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
+import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import kotlin.math.abs
 import kotlin.math.cos
@@ -39,7 +40,7 @@ class Robot(
         }
     }
 
-    fun driveForwardWithEncoders(targetPosition: Int){
+    fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -65,11 +66,14 @@ class Robot(
         backLeft.power = 0.5
         backRight.power = 0.5
 
-        while(opModeActiveFn() && anyMotorIsBusy()) {
+        runtime.reset()
+        while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
+
             telemetry.addData("FL Current Position", frontLeft.currentPosition)
             telemetry.addData("FR Current Position", frontRight.currentPosition)
             telemetry.addData("BL Current Position", backLeft.currentPosition)
             telemetry.addData("BR Current Position", backRight.currentPosition)
+            telemetry.addData("Time Elapsed", runtime.seconds())
             telemetry.update()
         }
 

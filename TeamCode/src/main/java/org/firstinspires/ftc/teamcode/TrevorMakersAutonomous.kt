@@ -30,7 +30,7 @@ class  TrevorMakersAutonomous : LinearOpMode() {
         waitForStart()
 
         //drive forward
-        robot.driveForwardWithEncoders(1000);
+        robot.driveForwardWithEncoders(1000, runtime, 5);
 
         //shoot
         runtime.reset()
