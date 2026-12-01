@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference
+import com.qualcomm.robotcore.util.ElapsedTime
 
 @Autonomous(name = "TrevorMakersAutonomous", group = "Autonomous")
 class  TrevorMakersAutonomous : LinearOpMode() {
@@ -16,7 +17,7 @@ class  TrevorMakersAutonomous : LinearOpMode() {
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
         val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
-
+        val runtime = ElapsedTime()
 
         //first autonomous = go forward than shoot
         //second autonomous = go right, forward, right forward, right forward shoot
@@ -28,16 +29,21 @@ class  TrevorMakersAutonomous : LinearOpMode() {
 
         waitForStart()
 
-        //drive foward
+        //drive forward
         robot.driveForwardWithEncoders(1000);
 
         //shoot
-        robot.shooter.power = 1.0
-        
+        runtime.reset()
+
+        while(runtime.seconds() < 3) {
+            robot.shooter.power = 1.0
+        }
+        robot.shooter.power = 0.0
 
         //drive to lovely station
+
+        
+
     }
-
-
 
 }
