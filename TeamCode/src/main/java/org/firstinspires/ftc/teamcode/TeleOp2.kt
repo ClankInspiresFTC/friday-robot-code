@@ -10,13 +10,16 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference
 import kotlin.math.atan2
 import kotlin.math.pow
+import kotlin.math.sqrt
 
 @TeleOp(name = "TeleOp2", group = "TeleOp")
 class TeleOp2 : LinearOpMode() {
 
     fun gamepadControlRobot(robot: Robot, gamepad: Gamepad){
         val direction = atan2(gamepad.left_stick_y, gamepad.left_stick_x).toDouble()
-        val speed = Math.sqrt(gamepad.left_stick_y.toDouble().pow(2.0) + gamepad.left_stick_x.toDouble().pow(2.0))
+        val speed = sqrt(
+            gamepad.left_stick_y.toDouble().pow(2.0) + gamepad.left_stick_x.toDouble().pow(2.0)
+        )
         val turnSpeed = gamepad.right_stick_x.toDouble()
 
         robot.setDrive(direction, speed, turnSpeed)
