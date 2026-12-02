@@ -49,7 +49,6 @@ class TeleOp2 : LinearOpMode() {
         //repeat while running
         while (opModeIsActive()) {
             gamepadControlRobot(robot, gamepad1)
-//            gamepadControlRobot(robot, gamepad2)
         }
     }
 }

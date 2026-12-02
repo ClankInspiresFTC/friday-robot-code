@@ -1,13 +1,19 @@
 package org.firstinspires.ftc.teamcode
 
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
+import com.qualcomm.robotcore.hardware.IMU
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.sign
 import kotlin.math.sin
 
 //wheel diameter 3.75 inches
@@ -26,6 +32,7 @@ class Robot(
     val shooter = hardwareMap.dcMotor.get("shooter")
 
     val transfer = hardwareMap.dcMotor.get("transfer")
+    val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
 
     init {
         backRight.direction = DcMotorSimple.Direction.REVERSE
@@ -40,6 +47,9 @@ class Robot(
         for (motor in listOf(frontLeft, frontRight, backLeft, backRight)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
         }
+
+        val params = RevHubOrientationOnRobot(LogoFacingDirection.UP, UsbFacingDirection.BACKWARD)
+        imu.initialize(IMU.Parameters(params))
     }
 
     fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
@@ -174,7 +184,53 @@ class Robot(
         backLeft.power = 0.0
     }
 
-    fun turnWithGyroscope() {
+    companion object {
+        const val TOLERANCE_DEG = 1.5   // stop within this many degrees
+        const val KP           = 0.025  // proportional gain
+        const val MIN_POWER    = 0.10   // floor so friction doesn't stall us near the target
+        const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
+        const val TIMEOUT_MS   = 4000   // safety: never spin forever
+    }
 
+    fun turnWithGyroscope(targetAngleDeg: Double, runtime: ElapsedTime, timeSeconds: Int) {
+        imu.resetYaw() // heading now reads 0, so target is relative to where you started
+        runtime.reset()
+
+        while (opModeActiveFn() && runtime.seconds() < timeSeconds) {
+
+            val yaw   = imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES)
+            val error = angleError(targetAngleDeg, yaw)
+
+            telemetry.addData("Yaw",   "%.1f°", yaw)
+            telemetry.addData("Error", "%.1f°", error)
+            telemetry.update()
+
+            if (abs(error) <= TOLERANCE_DEG) break // done!
+
+            // P-control: power scales with error, so it slows down as it approaches
+            var power = KP * error
+
+            // clamp to max, but keep a floor so we don't creep forever / stall
+            power = power.coerceIn(-MAX_POWER, MAX_POWER)
+            if (abs(power) < MIN_POWER) power = MIN_POWER * sign(error)
+
+            backLeft.power = power
+            frontLeft.power = power
+            backRight.power = -power
+            frontRight.power = -power
+        }
+
+        backLeft.power = 0.0
+        backRight.power = 0.0
+        frontLeft.power = 0.0
+        frontRight.power = 0.0
+    }
+
+    // shortest-path error, always in -180..180 so we never turn the long way around
+    private fun angleError(target: Double, current: Double): Double {
+        var e = (target - current) % 360.0
+        if (e > 180.0)  e -= 360.0
+        if (e < -180.0) e += 360.0
+        return e
     }
 }

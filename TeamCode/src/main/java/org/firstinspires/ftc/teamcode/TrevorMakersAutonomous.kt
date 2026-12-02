@@ -19,20 +19,16 @@ class  TrevorMakersAutonomous : LinearOpMode() {
         val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
         val runtime = ElapsedTime()
 
-        //first autonomous = go forward than shoot
-        //second autonomous = go right, forward, right forward, right forward shoot
-        //BHI260AP
-
         //print to the driver hub
         telemetry.addLine("Initialized - waiting for start")
         telemetry.update()
 
         waitForStart()
 
-        //drive forward
-        robot.driveForwardWithEncoders(1000, runtime, 5)
+        //Step 1: drive forward
+        robot.driveForwardWithEncoders(100, runtime, 2)
 
-        //shoot
+        //Step 2: shoot
         runtime.reset()
 
         while(runtime.seconds() < 3) {
@@ -41,22 +37,27 @@ class  TrevorMakersAutonomous : LinearOpMode() {
         }
         robot.shooter.power = 0.0
 
-        //after shoot turn
-        //first turn (90 deg)
-        robot.turnWithEncoders(20, runtime, 5)
-        //drive forward
-        robot.driveForwardWithEncoders(100, runtime, 5)
-        //second turn (90 deg)
-        robot.turnWithEncoders(-20, runtime, 5)
-        //drive forward
-        robot.driveForwardWithEncoders(1000, runtime, 5)
-        //third turn (90 deg)
-        robot.turnWithEncoders(20, runtime, 5)
-        //drive forward
-        robot.driveForwardWithEncoders(100, runtime, 5)
 
-        
+        //Step 3: Turn Left (90 deg)
+        //robot.turnWithEncoders(20, runtime, 5)
+        robot.turnWithGyroscope(90.0, runtime, 2)
+
+        //Step 4: drive forward
+        robot.driveForwardWithEncoders(100, runtime, 2)
+
+        //Step 5: second turn (90 deg)
+        //robot.turnWithEncoders(-20, runtime, 5)
+        robot.turnWithGyroscope(-90.0, runtime, 2)
+
+        //Step 6: drive forward
+        robot.driveForwardWithEncoders(1000, runtime, 2)
+
+        //Step 7: third turn (90 deg)
+        //robot.turnWithEncoders(20, runtime, 5)
+        robot.turnWithGyroscope(90.0, runtime, 2)
+
+        //Step 8: drive forward
+        robot.driveForwardWithEncoders(100, runtime, 2)
 
     }
-
 }
