@@ -24,7 +24,7 @@ YOU ONLY NEED TO CHANGE THE DISTANCES IN TICKS USING TRIAL AND ERROR
 
 
 
-@Autonomous(name = "TrevorMakersAutonomous", group = "Autonomous")
+@Autonomous(name = "TrevorMakersAutonomousClose", group = "Autonomous")
 class  TrevorMakersAutonomous : LinearOpMode() {
 
 
@@ -47,21 +47,21 @@ class  TrevorMakersAutonomous : LinearOpMode() {
 
         //Step 3: Turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)
-        robot.turnWithGyroscope(-90.0, runtime, 10)
+        robot.turnWithGyroscope(90.0, runtime, 10)
 
         //Step 4: drive forward
         robot.driveForwardWithEncoders(1000, runtime, 10)
 
         //Step 5: second turn left (90 deg)
         //robot.turnWithEncoders(-20, runtime, 5)
-        robot.turnWithGyroscope(90.0, runtime, 10)
+        robot.turnWithGyroscope(-90.0, runtime, 10)
 
         //Step 6: drive forward
         robot.driveForwardWithEncoders(1000, runtime, 10)
 
         //Step 7: third turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)
-        robot.turnWithGyroscope(-90.0, runtime, 10)
+        robot.turnWithGyroscope(90.0, runtime, 10)
 
         //Step 8: drive forward
         robot.driveForwardWithEncoders(1000, runtime, 10)
