@@ -10,6 +10,20 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference
 import com.qualcomm.robotcore.util.ElapsedTime
 
+
+
+
+/*
+AUTONOMOUS LASTS EXACTLY 30 SECONDS.
+IF YOUR ROBOT GOES OVER THAT TIME YOU ARE DISQUALIFIED, SO YOU SHOULD MAKE YOUR AUTONOMOUS LAST AT MOST 25 SECONDS
+
+YOU ONLY NEED TO CHANGE THE DISTANCES IN TICKS USING TRIAL AND ERROR
+ */
+
+
+
+
+
 @Autonomous(name = "TrevorMakersAutonomous", group = "Autonomous")
 class  TrevorMakersAutonomous : LinearOpMode() {
 
@@ -26,38 +40,31 @@ class  TrevorMakersAutonomous : LinearOpMode() {
         waitForStart()
 
         //Step 1: drive forward
-        robot.driveForwardWithEncoders(100, runtime, 2)
+        robot.driveForwardWithEncoders(1000, runtime, 2)
 
         //Step 2: shoot
-        runtime.reset()
-
-        while(runtime.seconds() < 3) {
-            robot.shooter.power = 1.0
-            robot.transfer.power = 1.0
-        }
-        robot.shooter.power = 0.0
-
+        robot.shootForTime(runtime, 3)
 
         //Step 3: Turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)
-        robot.turnWithGyroscope(90.0, runtime, 2)
+        robot.turnWithGyroscope(-90.0, runtime, 10)
 
         //Step 4: drive forward
-        robot.driveForwardWithEncoders(100, runtime, 2)
+        robot.driveForwardWithEncoders(1000, runtime, 10)
 
         //Step 5: second turn left (90 deg)
         //robot.turnWithEncoders(-20, runtime, 5)
-        robot.turnWithGyroscope(-90.0, runtime, 2)
+        robot.turnWithGyroscope(90.0, runtime, 10)
 
         //Step 6: drive forward
-        robot.driveForwardWithEncoders(1000, runtime, 2)
+        robot.driveForwardWithEncoders(1000, runtime, 10)
 
         //Step 7: third turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)
-        robot.turnWithGyroscope(90.0, runtime, 2)
+        robot.turnWithGyroscope(-90.0, runtime, 10)
 
         //Step 8: drive forward
-        robot.driveForwardWithEncoders(100, runtime, 2)
+        robot.driveForwardWithEncoders(1000, runtime, 10)
 
     }
 }

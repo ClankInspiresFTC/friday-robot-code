@@ -1,13 +1,8 @@
 package org.firstinspires.ftc.teamcode
 
-import com.qualcomm.hardware.bosch.BHI260IMU
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
-import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.Gamepad
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference
 import kotlin.math.atan2
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -16,27 +11,17 @@ import kotlin.math.sqrt
 class TeleOp2 : LinearOpMode() {
 
     fun gamepadControlRobot(robot: Robot, gamepad: Gamepad){
-        val direction = atan2(gamepad.left_stick_y, gamepad.left_stick_x).toDouble()
-        val speed = sqrt(
+        val gamepad1Direction = atan2(-gamepad.left_stick_y, gamepad.left_stick_x).toDouble()
+        val gamepad1Speed = sqrt(
             gamepad.left_stick_y.toDouble().pow(2.0) + gamepad.left_stick_x.toDouble().pow(2.0)
         )
         val turnSpeed = gamepad.right_stick_x.toDouble()
 
-        robot.setDrive(direction, speed, turnSpeed)
+        robot.setDrive(gamepad1Direction, gamepad1Speed, turnSpeed)
 
-        if(gamepad.x){
-            robot.intake.power = 1.0
-        }else{
-            robot.intake.power = 0.0
-        }
-
-        if (gamepad.a) {
-            robot.shooter.power = 1.0
-            robot.transfer.power = 1.0
-        }else {
-            robot.shooter.power = 0.0
-            robot.transfer.power = 0.0
-        }
+        robot.intake.power = gamepad1.right_trigger.toDouble()
+        robot.shooter.power = gamepad1.left_trigger.toDouble()
+        robot.transfer.power = gamepad1.left_trigger.toDouble()
     }
 
     override fun runOpMode() {

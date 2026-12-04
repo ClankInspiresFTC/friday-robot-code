@@ -35,68 +35,23 @@ class Robot(
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
 
     init {
-        backRight.direction = DcMotorSimple.Direction.REVERSE
+        backRight.direction = DcMotorSimple.Direction.FORWARD
         frontLeft.direction = DcMotorSimple.Direction.REVERSE
 
         frontRight.direction = DcMotorSimple.Direction.FORWARD
-        backLeft.direction = DcMotorSimple.Direction.FORWARD
+        backLeft.direction = DcMotorSimple.Direction.REVERSE
 
         shooter.direction = DcMotorSimple.Direction.REVERSE
         intake.direction = DcMotorSimple.Direction.FORWARD
+        transfer.direction = DcMotorSimple.Direction.REVERSE
 
         for (motor in listOf(frontLeft, frontRight, backLeft, backRight)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
+            motor.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         }
 
         val params = RevHubOrientationOnRobot(LogoFacingDirection.UP, UsbFacingDirection.BACKWARD)
         imu.initialize(IMU.Parameters(params))
-    }
-
-    fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
-        frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
-        frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
-        backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
-        backRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
-
-        frontLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
-        frontRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
-        backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
-        backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
-
-        frontLeft.targetPosition = -targetPosition
-        frontRight.targetPosition = -targetPosition
-        backLeft.targetPosition = -targetPosition
-        backRight.targetPosition = -targetPosition
-
-        frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
-        frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
-        backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
-        backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
-
-        frontLeft.power = 0.5
-        frontRight.power = 0.5
-        backLeft.power = 0.5
-        backRight.power = 0.5
-
-        runtime.reset()
-        while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
-
-            telemetry.addData("FL Current Position", frontLeft.currentPosition)
-            telemetry.addData("FR Current Position", frontRight.currentPosition)
-            telemetry.addData("BL Current Position", backLeft.currentPosition)
-            telemetry.addData("BR Current Position", backRight.currentPosition)
-            telemetry.addData("Time Elapsed", runtime.seconds())
-            telemetry.update()
-        }
-
-        frontLeft.power = 0.0
-        frontRight.power = 0.0
-        backRight.power = 0.0
-        backLeft.power = 0.0
-    }
-
-    fun anyMotorIsBusy(): Boolean {
-        return frontLeft.isBusy || frontRight.isBusy || backLeft.isBusy || backRight.isBusy
     }
 
     /**
@@ -105,6 +60,11 @@ class Robot(
      * @param turnPower how fast to turn, -1.0 to 1.0, positive = clockwise
      */
     fun setDrive(translationAngle: Double, translationPower: Double, turnPower: Double) {
+        backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+
         // calculate motor power for the diagonal wheel pairs
         // A/D = front left + back right, B/C = front right + back left
         var ADPower = sin(translationAngle) + cos(translationAngle)
@@ -132,13 +92,6 @@ class Robot(
         backLeft.power = (BCPower + turnPower) / turningScale
         frontRight.power = (BCPower - turnPower) / turningScale
         backRight.power = (ADPower - turnPower) / turningScale
-    }
-
-    fun intakeTrigger(Power: Double) {
-        intake.power = Power
-    }
-    fun releaseBalls() {
-        intake.power = -0.1
     }
 
     fun turnWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
@@ -184,15 +137,75 @@ class Robot(
         backLeft.power = 0.0
     }
 
-    companion object {
-        const val TOLERANCE_DEG = 1.5   // stop within this many degrees
-        const val KP           = 0.025  // proportional gain
-        const val MIN_POWER    = 0.10   // floor so friction doesn't stall us near the target
-        const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
-        const val TIMEOUT_MS   = 4000   // safety: never spin forever
+    fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
+        frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+
+        frontLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        frontLeft.targetPosition = targetPosition
+        frontRight.targetPosition = targetPosition
+        backLeft.targetPosition = targetPosition
+        backRight.targetPosition = targetPosition
+
+        frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+
+        frontLeft.power = 0.5
+        frontRight.power = 0.5
+        backLeft.power = 0.5
+        backRight.power = 0.5
+
+        runtime.reset()
+        while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
+
+            telemetry.addData("FL Current Position", frontLeft.currentPosition)
+            telemetry.addData("FR Current Position", frontRight.currentPosition)
+            telemetry.addData("BL Current Position", backLeft.currentPosition)
+            telemetry.addData("BR Current Position", backRight.currentPosition)
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+        }
+
+        backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        backLeft.mode  = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontLeft.mode  = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+
+        frontLeft.power = 0.0
+        frontRight.power = 0.0
+        backRight.power = 0.0
+        backLeft.power = 0.0
     }
 
+    fun anyMotorIsBusy(): Boolean {
+        return frontLeft.isBusy || frontRight.isBusy || backLeft.isBusy || backRight.isBusy
+    }
+
+
+    companion object {
+        const val TOLERANCE_DEG = 3.0   // stop within this many degrees
+        const val KP           = 0.02  // proportional gain
+        const val MIN_POWER    = 0.05   // floor so friction doesn't stall us near the target
+        const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
+    }
+
+    /**
+        positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn
+    */
     fun turnWithGyroscope(targetAngleDeg: Double, runtime: ElapsedTime, timeSeconds: Int) {
+        backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+
         imu.resetYaw() // heading now reads 0, so target is relative to where you started
         runtime.reset()
 
@@ -203,6 +216,7 @@ class Robot(
 
             telemetry.addData("Yaw",   "%.1f°", yaw)
             telemetry.addData("Error", "%.1f°", error)
+            telemetry.addData("Time Elapsed", runtime.seconds())
             telemetry.update()
 
             if (abs(error) <= TOLERANCE_DEG) break // done!
@@ -214,10 +228,17 @@ class Robot(
             power = power.coerceIn(-MAX_POWER, MAX_POWER)
             if (abs(power) < MIN_POWER) power = MIN_POWER * sign(error)
 
-            backLeft.power = power
-            frontLeft.power = power
-            backRight.power = -power
-            frontRight.power = -power
+            telemetry.addData("Turn Power", power)
+
+            telemetry.addData("backLeft.power", backLeft.power)
+            telemetry.addData("frontLeft.power", frontLeft.power)
+            telemetry.addData("backRight.power", backRight.power)
+            telemetry.addData("frontRight.power", frontRight.power)
+
+            backLeft.power = -power
+            frontLeft.power = -power
+            backRight.power = power
+            frontRight.power = power
         }
 
         backLeft.power = 0.0
@@ -232,5 +253,18 @@ class Robot(
         if (e > 180.0)  e -= 360.0
         if (e < -180.0) e += 360.0
         return e
+    }
+
+    fun shootForTime(runtime: ElapsedTime, timeSeconds: Int){
+        runtime.reset()
+
+        while(runtime.seconds() < timeSeconds) {
+            shooter.power = 1.0
+            transfer.power = 1.0
+            telemetry.addLine("Shooter")
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+        }
+        shooter.power = 0.0
     }
 }
