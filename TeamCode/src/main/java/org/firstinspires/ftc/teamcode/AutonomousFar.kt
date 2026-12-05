@@ -26,12 +26,15 @@ class  AutonomousFar : LinearOpMode() {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveForwardWithEncoders(5067, runtime, 5)
+        robot.driveForwardWithEncoders(5000, runtime, 5)
         //step 2 turn left
         robot.turnWithGyroscope(90.0, runtime, 2)
         //step 3 go forward
         robot.driveForwardWithEncoders(1000, runtime, 2)
+        //step 4 turn left
+        robot.turnWithGyroscope(90.0, runtime, 2)
 
+        robot.driveForwardWithEncoders(1000, runtime, 2)
 
         //step 9 shoot
         robot.shootForTime(runtime, timeSeconds = 3)
