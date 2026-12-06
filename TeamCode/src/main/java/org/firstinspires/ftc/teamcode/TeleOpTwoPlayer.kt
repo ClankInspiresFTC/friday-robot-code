@@ -37,7 +37,9 @@ class TeleOpTwoPlayer : LinearOpMode() {
             robot.setDrive(direction, speed, turnSpeed)
 
             if(gamepad1.x || gamepad2.x){
-                robot.intake.power = 1.0;
+                robot.intake.power = 1.0
+            }else if (gamepad1.dpad_down || gamepad2.dpad_down){
+                robot.intake.power = -1.0
             }else{
                 robot.intake.power = (gamepad1.right_trigger.toDouble() + gamepad2.right_trigger.toDouble()).coerceIn(0.0, 1.0)
             }
