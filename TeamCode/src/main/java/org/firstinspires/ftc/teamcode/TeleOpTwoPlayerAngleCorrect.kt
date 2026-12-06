@@ -25,7 +25,7 @@ class TeleOpTwoPlayerAngleCorrect : LinearOpMode() {
             val direction = atan2(
                 (-gamepad1.left_stick_y - gamepad2.left_stick_y).toDouble().coerceIn(-1.0, 1.0),
                 (gamepad1.left_stick_x + gamepad2.left_stick_x).toDouble().coerceIn(-1.0, 1.0)
-            ) + robot.imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES);
+            ) - robot.imu.robotYawPitchRollAngles.getYaw(AngleUnit.RADIANS)
 
             val speed = (sqrt(
                 gamepad1.left_stick_y.toDouble().pow(2.0) + gamepad1.left_stick_x.toDouble().pow(2.0)
@@ -54,6 +54,10 @@ class TeleOpTwoPlayerAngleCorrect : LinearOpMode() {
                 robot.shooter.power = (gamepad1.left_trigger.toDouble() + gamepad2.left_trigger.toDouble()).coerceIn(0.0, 1.0)
                 robot.transfer.power = (gamepad1.left_trigger.toDouble() + gamepad2.left_trigger.toDouble()).coerceIn(0.0, 1.0)
             }
+
+
+            telemetry.addData("Heading Angle", robot.imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES))
+            telemetry.update()
         }
     }
 }

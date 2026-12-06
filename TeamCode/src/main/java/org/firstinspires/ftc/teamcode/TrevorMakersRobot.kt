@@ -200,7 +200,8 @@ class Robot(
     }
 
     /**
-        positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn
+        positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn.
+        This is the same direction as arctangent
     */
     fun turnWithGyroscope(targetAngleDeg: Double, runtime: ElapsedTime, timeSeconds: Int) {
         backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
