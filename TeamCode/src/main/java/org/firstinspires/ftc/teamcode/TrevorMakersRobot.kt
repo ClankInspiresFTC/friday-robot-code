@@ -207,8 +207,7 @@ class Robot(
         backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         frontLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-
-
+        
         runtime.reset()
 
         while (opModeActiveFn() && runtime.seconds() < timeSeconds) {
@@ -216,7 +215,7 @@ class Robot(
             val yaw   = imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES)
             val error = angleError(targetAngleDeg, yaw)
 
-            telemetry.addData("Yaw",   "%.1f°", yaw)
+            telemetry.addData("Yaw", "%.1f°", yaw)
             telemetry.addData("Error", "%.1f°", error)
             telemetry.addData("Time Elapsed", runtime.seconds())
             telemetry.update()
