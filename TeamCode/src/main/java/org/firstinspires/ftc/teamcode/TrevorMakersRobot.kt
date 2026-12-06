@@ -52,6 +52,8 @@ class Robot(
 
         val params = RevHubOrientationOnRobot(LogoFacingDirection.UP, UsbFacingDirection.BACKWARD)
         imu.initialize(IMU.Parameters(params))
+
+        imu.resetYaw() // heading now reads 0, so target is relative to where you started
     }
 
     /**
@@ -191,7 +193,7 @@ class Robot(
 
 
     companion object {
-        const val TOLERANCE_DEG = 3.0   // stop within this many degrees
+        const val TOLERANCE_DEG = 1.0   // stop within this many degrees
         const val KP           = 0.02  // proportional gain
         const val MIN_POWER    = 0.05   // floor so friction doesn't stall us near the target
         const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
@@ -206,7 +208,7 @@ class Robot(
         frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         frontLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
 
-        imu.resetYaw() // heading now reads 0, so target is relative to where you started
+
         runtime.reset()
 
         while (opModeActiveFn() && runtime.seconds() < timeSeconds) {
@@ -254,11 +256,16 @@ class Robot(
         if (e < -180.0) e += 360.0
         return e
     }
-
-    fun shootForTime(runtime: ElapsedTime, timeSeconds: Int){
+    fun shootForTime(runtime: ElapsedTime, timeSpinningUp: Int, timeShooting: Int){
         runtime.reset()
 
-        while(runtime.seconds() < timeSeconds) {
+        while(runtime.seconds() < timeSpinningUp){
+
+            shooter.power = 1.0
+        }
+        runtime.reset()
+        while(runtime.seconds() < timeShooting) {
+            intake.power = 1.0
             shooter.power = 1.0
             transfer.power = 1.0
             telemetry.addLine("Shooter")
@@ -266,5 +273,7 @@ class Robot(
             telemetry.update()
         }
         shooter.power = 0.0
+        intake.power = 0.0
+        transfer.power = 1.0
     }
 }
