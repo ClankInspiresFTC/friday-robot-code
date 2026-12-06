@@ -24,7 +24,7 @@ class AutonomousParkOnly : LinearOpMode()  {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveForwardWithEncoders(1200, runtime, 5)
+        robot.driveForwardWithEncoders(800, runtime, 5)
 
 
     }

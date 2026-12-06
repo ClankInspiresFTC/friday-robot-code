@@ -48,7 +48,7 @@ class  AutonomousFar : LinearOpMode() {
         //step 6 turn left
         robot.turnWithGyroscope(180.0, runtime, 2)
         //step 7 go forward LONG
-        robot.driveForwardWithEncoders(4000, runtime, 5)
+        robot.driveForwardWithEncoders(3500, runtime, 5)
         //step 8 turn right
         robot.turnWithGyroscope(270.0, runtime, 2)
         //step 9 go forward
