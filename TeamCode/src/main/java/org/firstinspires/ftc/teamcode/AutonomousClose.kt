@@ -50,15 +50,21 @@ class  AutonomousClose : LinearOpMode() {
         //robot.turnWithEncoders(-20, runtime, 5)
         robot.turnWithGyroscope(0.0, runtime, 2)
 
+        robot.turnWithGyroscope(90.0, runtime, 2)
+
+        robot.driveForwardWithEncoders(800, runtime, 2)
+
+        robot.turnWithGyroscope(0.0, runtime, 2)
+
         //Step 6: drive forward
-        robot.driveForwardWithEncoders(4000, runtime, 5)
+        robot.driveForwardWithEncoders(3500, runtime, 5)
 
         //Step 7: third turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)
-        robot.turnWithGyroscope(90.0, runtime, 2)
+
 
         //Step 8: drive forward
-        robot.driveForwardWithEncoders(300, runtime, 2)
+
 
     }
 }
