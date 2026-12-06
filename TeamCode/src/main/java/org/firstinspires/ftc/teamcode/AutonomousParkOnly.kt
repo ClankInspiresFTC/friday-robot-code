@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.util.ElapsedTime
 
 
-@Autonomous(name = "AutonomousParkOnly", group = "Autonomous")
+@Autonomous(name = "AutonomousParkOnlyClose", group = "Autonomous")
 class AutonomousParkOnly : LinearOpMode()  {
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
