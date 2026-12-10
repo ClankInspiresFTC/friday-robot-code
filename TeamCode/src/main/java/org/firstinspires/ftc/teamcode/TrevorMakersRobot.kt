@@ -50,8 +50,8 @@ class Robot(
             motor.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         }
 
-        val params = RevHubOrientationOnRobot(LogoFacingDirection.UP, UsbFacingDirection.BACKWARD)
-        imu.initialize(IMU.Parameters(params))
+        val imuParams = RevHubOrientationOnRobot(LogoFacingDirection.UP, UsbFacingDirection.BACKWARD)
+        imu.initialize(IMU.Parameters(imuParams))
 
         imu.resetYaw() // heading now reads 0, so target is relative to where you started
     }
@@ -257,21 +257,25 @@ class Robot(
         return e
     }
     fun shootForTime(runtime: ElapsedTime, timeSpinningUp: Int, timeShooting: Int){
+
         runtime.reset()
-
-        while(runtime.seconds() < timeSpinningUp){
-
-            shooter.power = 1.0
+        shooter.power = 1.0
+        while(opModeActiveFn() && runtime.seconds() < timeSpinningUp){
+            telemetry.addLine("Shooter Spinning up")
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
         }
+
         runtime.reset()
-        while(runtime.seconds() < timeShooting) {
-            intake.power = 1.0
-            shooter.power = 1.0
-            transfer.power = 1.0
+        intake.power = 1.0
+        shooter.power = 1.0
+        transfer.power = 1.0
+        while(opModeActiveFn() && runtime.seconds() < timeShooting) {
             telemetry.addLine("Shooter")
             telemetry.addData("Time Elapsed", runtime.seconds())
             telemetry.update()
         }
+
         shooter.power = 0.0
         intake.power = 0.0
         transfer.power = 1.0
