@@ -25,7 +25,6 @@ class  AutonomousClose : LinearOpMode() {
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
         val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
-        val runtime = ElapsedTime()
 
         //print to the driver hub
         telemetry.addLine("Initialized - waiting for start")
@@ -37,27 +36,27 @@ class  AutonomousClose : LinearOpMode() {
 
 
         //Step 2: shoot
-        robot.shootForTime(runtime, 4, 3)
+        robot.shootForTime(4, 3)
 
         //Step 3: Turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)
-        robot.turnWithGyroscope(90.0, runtime, 2)
+        robot.turnWithGyroscope(90.0, 2)
 
         //Step 4: drive f1orward
-        robot.driveForwardWithEncoders(1000, runtime, 2)
+        robot.driveForwardWithEncoders(1000, 2)
 
         //Step 5: second turn left (90 deg)
         //robot.turnWithEncoders(-20, runtime, 5)
-        robot.turnWithGyroscope(0.0, runtime, 2)
+        robot.turnWithGyroscope(0.0, 2)
 
-        robot.turnWithGyroscope(90.0, runtime, 2)
+        robot.turnWithGyroscope(90.0, 2)
 
-        robot.driveForwardWithEncoders(800, runtime, 2)
+        robot.driveForwardWithEncoders(800, 2)
 
-        robot.turnWithGyroscope(0.0, runtime, 2)
+        robot.turnWithGyroscope(0.0, 2)
 
         //Step 6: drive forward
-        robot.driveForwardWithEncoders(3500, runtime, 5)
+        robot.driveForwardWithEncoders(3500, 5)
 
         //Step 7: third turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)

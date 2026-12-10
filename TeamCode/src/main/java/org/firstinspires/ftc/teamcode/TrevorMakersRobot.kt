@@ -34,6 +34,8 @@ class Robot(
     val transfer = hardwareMap.dcMotor.get("transfer")
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
 
+    val runtime = ElapsedTime()
+
     init {
         backRight.direction = DcMotorSimple.Direction.FORWARD
         frontLeft.direction = DcMotorSimple.Direction.REVERSE
@@ -96,7 +98,7 @@ class Robot(
         backRight.power = (ADPower - turnPower) / turningScale
     }
 
-    fun turnWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
+    fun turnWithEncoders(targetPosition: Int, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -139,7 +141,7 @@ class Robot(
         backLeft.power = 0.0
     }
 
-    fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
+    fun driveForwardWithEncoders(targetPosition: Int, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -203,7 +205,7 @@ class Robot(
         positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn.
         This is the same direction as arctangent
     */
-    fun turnWithGyroscope(targetAngleDeg: Double, runtime: ElapsedTime, timeSeconds: Int) {
+    fun turnWithGyroscope(targetAngleDeg: Double, timeSeconds: Int) {
         backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
@@ -256,7 +258,7 @@ class Robot(
         if (e < -180.0) e += 360.0
         return e
     }
-    fun shootForTime(runtime: ElapsedTime, timeSpinningUp: Int, timeShooting: Int){
+    fun shootForTime(timeSpinningUp: Int, timeShooting: Int){
 
         runtime.reset()
         shooter.power = 1.0

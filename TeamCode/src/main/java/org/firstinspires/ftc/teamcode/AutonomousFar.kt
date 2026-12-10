@@ -11,7 +11,6 @@ class  AutonomousFar : LinearOpMode() {
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
         val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
-        val runtime = ElapsedTime()
 
         //first autonomous = go forward than shoot
         //second autonomous = go right, forward, right forward, right forward shoot
@@ -26,18 +25,18 @@ class  AutonomousFar : LinearOpMode() {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveForwardWithEncoders(4800, runtime, 5)
+        robot.driveForwardWithEncoders(4800, 5)
         //step 2 turn left
-        robot.turnWithGyroscope(90.0, runtime, 2)
+        robot.turnWithGyroscope(90.0, 2)
         //step 3 go forward
-        robot.driveForwardWithEncoders(1000, runtime, 2)
+        robot.driveForwardWithEncoders(1000, 2)
         //step 4 turn left
-        robot.turnWithGyroscope(180.0, runtime, 2)
+        robot.turnWithGyroscope(180.0, 2)
 
 
 
         //step 9 shoot
-        robot.shootForTime(runtime, 3, 2)
+        robot.shootForTime(3, 2)
 
 //        //after shoot turn
 //
@@ -60,16 +59,16 @@ class  AutonomousFar : LinearOpMode() {
 //        robot.driveForwardWithEncoders(1000, runtime, 2)
 
 
-        robot.turnWithGyroscope(270.0, runtime, 2)
+        robot.turnWithGyroscope(270.0, 2)
 
-        robot.turnWithGyroscope(360.0, runtime, 2)
+        robot.turnWithGyroscope(360.0, 2)
 
-        robot.driveForwardWithEncoders(800, runtime, 2)
+        robot.driveForwardWithEncoders(800, 2)
 
-        robot.turnWithGyroscope(270.0, runtime, 2)
+        robot.turnWithGyroscope(270.0, 2)
 
         //Step 6: drive forward
-        robot.driveForwardWithEncoders(3500, runtime, 5)
+        robot.driveForwardWithEncoders(3500, 5)
 
     }
 

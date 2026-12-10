@@ -9,7 +9,6 @@ class AutonomousParkOnly : LinearOpMode()  {
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
         val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
-        val runtime = ElapsedTime()
 
         //first autonomous = go forward than shoot
         //second autonomous = go right, forward, right forward, right forward shoot
@@ -24,7 +23,7 @@ class AutonomousParkOnly : LinearOpMode()  {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveForwardWithEncoders(800, runtime, 5)
+        robot.driveForwardWithEncoders(800, 5)
 
 
     }
