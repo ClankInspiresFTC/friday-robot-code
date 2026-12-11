@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import com.qualcomm.robotcore.util.ElapsedTime
 
 @Autonomous(name = "AutonomousFar", group = "Autonomous")
 class  AutonomousFar : LinearOpMode() {
@@ -25,11 +24,11 @@ class  AutonomousFar : LinearOpMode() {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveForwardWithEncoders(4800, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 4800, 5)
         //step 2 turn left
         robot.turnWithGyroscope(90.0, 2)
         //step 3 go forward
-        robot.driveForwardWithEncoders(1000, 2)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 2)
         //step 4 turn left
         robot.turnWithGyroscope(180.0, 2)
 
@@ -63,12 +62,12 @@ class  AutonomousFar : LinearOpMode() {
 
         robot.turnWithGyroscope(360.0, 2)
 
-        robot.driveForwardWithEncoders(800, 2)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 2)
 
         robot.turnWithGyroscope(270.0, 2)
 
         //Step 6: drive forward
-        robot.driveForwardWithEncoders(3500, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3500, 5)
 
     }
 

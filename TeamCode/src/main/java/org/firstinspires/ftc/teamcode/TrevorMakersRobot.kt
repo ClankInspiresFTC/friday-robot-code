@@ -141,7 +141,11 @@ class Robot(
         backLeft.power = 0.0
     }
 
-    fun driveForwardWithEncoders(targetPosition: Int, timeSeconds: Int){
+    enum class CardinalDirection{
+        FORWARD, BACKWARD, LEFT, RIGHT
+    }
+
+    fun driveWithEncoders(direction: Robot.CardinalDirection, targetPosition: Int, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -152,20 +156,42 @@ class Robot(
         backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
         backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
-        frontLeft.targetPosition = targetPosition
-        frontRight.targetPosition = targetPosition
-        backLeft.targetPosition = targetPosition
-        backRight.targetPosition = targetPosition
+        when(direction){
+            CardinalDirection.FORWARD -> {
+                frontLeft.targetPosition = targetPosition
+                frontRight.targetPosition = targetPosition
+                backLeft.targetPosition = targetPosition
+                backRight.targetPosition = targetPosition
+            }
+            CardinalDirection.BACKWARD -> {
+                frontLeft.targetPosition = -targetPosition
+                frontRight.targetPosition = -targetPosition
+                backLeft.targetPosition = -targetPosition
+                backRight.targetPosition = -targetPosition
+            }
+            CardinalDirection.LEFT -> {
+                frontLeft.targetPosition = -targetPosition
+                frontRight.targetPosition = targetPosition
+                backLeft.targetPosition = targetPosition
+                backRight.targetPosition = -targetPosition
+            }
+            CardinalDirection.RIGHT -> {
+                frontLeft.targetPosition = targetPosition
+                frontRight.targetPosition = -targetPosition
+                backLeft.targetPosition = -targetPosition
+                backRight.targetPosition = targetPosition
+            }
+        }
 
         frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
         frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
         backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
         backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
 
-        frontLeft.power = 0.5
-        frontRight.power = 0.5
-        backLeft.power = 0.5
-        backRight.power = 0.5
+        frontLeft.power = 0.8
+        frontRight.power = 0.8
+        backLeft.power = 0.8
+        backRight.power = 0.8
 
         runtime.reset()
         while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
@@ -198,7 +224,7 @@ class Robot(
         const val TOLERANCE_DEG = 1.0   // stop within this many degrees
         const val KP           = 0.02  // proportional gain
         const val MIN_POWER    = 0.05   // floor so friction doesn't stall us near the target
-        const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
+        const val MAX_POWER    = 0.80   // cap so we don't lunge at the start
     }
 
     /**

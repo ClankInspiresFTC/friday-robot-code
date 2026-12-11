@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import com.qualcomm.robotcore.util.ElapsedTime
 
 
 class AutonomouseParkOnlyFar {
@@ -27,7 +26,7 @@ class AutonomouseParkOnlyFar {
             //move toward hive on other side
 
             //step 1 go forward
-            robot.driveForwardWithEncoders(8000, 15)
+            robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 8000, 15)
 
 
         }

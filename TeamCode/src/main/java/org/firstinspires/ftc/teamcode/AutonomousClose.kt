@@ -2,9 +2,6 @@ package org.firstinspires.ftc.teamcode
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import com.qualcomm.robotcore.util.ElapsedTime
-
-
 
 
 /*
@@ -43,7 +40,7 @@ class  AutonomousClose : LinearOpMode() {
         robot.turnWithGyroscope(90.0, 2)
 
         //Step 4: drive f1orward
-        robot.driveForwardWithEncoders(1000, 2)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 2)
 
         //Step 5: second turn left (90 deg)
         //robot.turnWithEncoders(-20, runtime, 5)
@@ -51,12 +48,12 @@ class  AutonomousClose : LinearOpMode() {
 
         robot.turnWithGyroscope(90.0, 2)
 
-        robot.driveForwardWithEncoders(800, 2)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 2)
 
         robot.turnWithGyroscope(0.0, 2)
 
         //Step 6: drive forward
-        robot.driveForwardWithEncoders(3500, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3500, 5)
 
         //Step 7: third turn right (90 deg)
         //robot.turnWithEncoders(20, runtime, 5)

@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
 
-@TeleOp(name = "TEST", group = "TeleOp")
-class TEST : LinearOpMode() {
+@TeleOp(name = "WheelTest", group = "TeleOp")
+class WheelTest : LinearOpMode() {
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
         val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)

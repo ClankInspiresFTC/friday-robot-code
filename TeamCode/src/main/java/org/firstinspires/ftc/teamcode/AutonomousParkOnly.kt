@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import com.qualcomm.robotcore.util.ElapsedTime
 
 
 @Autonomous(name = "AutonomousParkOnlyClose", group = "Autonomous")
@@ -23,7 +22,7 @@ class AutonomousParkOnly : LinearOpMode()  {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveForwardWithEncoders(800, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 5)
 
 
     }
