@@ -23,10 +23,17 @@ class AutonomouseParkOnlyFar {
 
             waitForStart()
 
-            //move toward hive on other side
+            //first forward
+            robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 2300, 4.0)
+            robot.turnWithGyroscope(0.0,0.25)
+            //turn after flower
+            robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 850, 1.5)
+            robot.turnWithGyroscope(0.0,0.25)
+            //forward towards the parking zone
+            robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 400, 4.0)
+            robot.turnWithGyroscope(0.0,0.25)
 
-            //step 1 go forward
-            robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 8000, 15)
+
 
 
         }

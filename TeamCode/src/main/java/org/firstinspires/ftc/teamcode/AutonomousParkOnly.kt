@@ -22,7 +22,7 @@ class AutonomousParkOnly : LinearOpMode()  {
         //move toward hive on other side
 
         //step 1 go forward
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 5.0)
 
 
     }
