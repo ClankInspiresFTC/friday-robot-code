@@ -145,7 +145,7 @@ class Robot(
         FORWARD, BACKWARD, LEFT, RIGHT
     }
 
-    fun driveWithEncoders(direction: Robot.CardinalDirection, targetPosition: Int, timeSeconds: Int){
+    fun driveWithEncoders(direction: Robot.CardinalDirection, targetPosition: Int, timeSeconds: Double){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -231,7 +231,7 @@ class Robot(
         positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn.
         This is the same direction as arctangent
     */
-    fun turnWithGyroscope(targetAngleDeg: Double, timeSeconds: Int) {
+    fun turnWithGyroscope(targetAngleDeg: Double, timeSeconds: Double) {
         backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER

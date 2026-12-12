@@ -21,54 +21,59 @@ class  AutonomousFar : LinearOpMode() {
 
         waitForStart()
 
-        //move toward hive on other side
 
-        //step 1 go forward
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 4800, 5)
-        //step 2 turn left
-        robot.turnWithGyroscope(90.0, 2)
-        //step 3 go forward
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 2)
-        //step 4 turn left
-        robot.turnWithGyroscope(180.0, 2)
-
-
-
-        //step 9 shoot
-        robot.shootForTime(3, 2)
-
-//        //after shoot turn
-//
-//        //step 4 turn right
-//        robot.turnWithGyroscope(270.0, runtime, 2)
-//        //step 5 go forward
-//        robot.driveForwardWithEncoders(1000, runtime, 2)
-//        //step 6 turn left
-//        robot.turnWithGyroscope(180.0, runtime, 2)
-//        //step 7 go forward LONG
-//        robot.driveForwardWithEncoders(3500, runtime, 5)
-//        //step 8 turn right
-//        robot.turnWithGyroscope(270.0, runtime, 2)
-//        //step 9 go forward
-//        robot.driveForwardWithEncoders(300, runtime, 2)
-//
-//        robot.turnWithGyroscope(90.0, runtime, 2)
-//
-//        //Step 4: drive f1orward
-//        robot.driveForwardWithEncoders(1000, runtime, 2)
-
-
-        robot.turnWithGyroscope(270.0, 2)
-
-        robot.turnWithGyroscope(360.0, 2)
-
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 2)
-
-        robot.turnWithGyroscope(270.0, 2)
-
-        //Step 6: drive forward
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3500, 5)
+        //Step 1 cross field
+        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 4800, 3.5)
+        robot.turnWithGyroscope(0.0,0.25)
+        //step 2 drift right
+        robot.driveWithEncoders(Robot.CardinalDirection.RIGHT, 1500, 1.5)
+        robot.turnWithGyroscope(0.0,0.25)
+        //step 3 shoot
+        robot.shootForTime(1, 2)
+        //step 4 drift left
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1500, 1.5)
+        robot.turnWithGyroscope(0.0,0.25)
+        //step 5 Go forward after flower
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 2000, 2.5)
+        robot.turnWithGyroscope(0.0,0.25)
+        //step 6 drift left
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 700, 1.0)
+        robot.turnWithGyroscope(0.0,0.25)
+        //step 7 go forward to the fucking parking zone
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 800, 1.5)
+        robot.turnWithGyroscope(0.0,0.25)
 
     }
 
 }
+        //move toward hive on other side
+
+//        //step 1 cross feild
+//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 4800, 4)
+//        //step 2 turn left
+//        robot.turnWithGyroscope(90.0, 2)
+//        //step 3 go forward
+//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1500, 3)
+//        //step 4 turn left
+//        robot.turnWithGyroscope(180.0, 2)
+//        //step 9 shoot
+//        robot.shootForTime(1, 2)
+//        //#1 turn after shoot left
+//        robot.turnWithGyroscope(270.0, 2)
+//        //#1 forward after shoot
+//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1500, 2)
+//        //#2 turn after shoot right
+//        robot.turnWithGyroscope(180.0, 4)
+//        //# 2 forward after shoot
+//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 2000, 5)
+//        //#3 turn after shoot left
+//        robot.turnWithGyroscope(270.0, 2)
+//        //#3 forward after shoot
+//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 700, 5)
+//        //#4 turn after
+//        robot.turnWithGyroscope(180.0, 3)
+//
+//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1200, 5)
+//    }
+//
+//}
